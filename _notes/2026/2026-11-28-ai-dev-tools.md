@@ -81,9 +81,12 @@ Orca 自下而上有这么几个层级：
 
 如果套用公司的结构：人是总经理，bot 是总经理办公室，project 是业务部门，worktree group 是小组，worktree 是一线员工。没有 bot 之前，总经理直接视察指挥 project 内的动作，有了 bot 之后，总经理向 bot 提想法，bot 下发到 project。
 
-比如，我创建一个小助理的 bot。我要安排某个任务的时候，只需要和小助理说一下。小助理替我到 project 下发任务，以及监督执行。
+比如，我创建了一个小助理 bot。要安排某个任务的时候，只需要在小助理的对话框描述清楚。
+小助理自动到对应的 project 中创建 worktree 、以及驱动任务执行。
 
 ![小助理 bot]({{ site.img }}/orca-bot.png)
+
+![小助理 bot]({{ site.img }}/orca-bot-chat.png)
 
 另外 bot 支持远程，在 A 设备上给 B 设备里的 bot 发指令。这意味着可以通过一台手机驱动多个设备的上 orca 工作。
 
