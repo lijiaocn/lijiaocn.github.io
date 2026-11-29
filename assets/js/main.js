@@ -136,13 +136,8 @@
       if (on) article.scrollTop = 0;
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
-    }
-
-    function buildCopyData() {
+    // 复制按钮只写纯文本（text/plain），不带任何样式信息。
+    function buildCopyText() {
       var titleEl = article.querySelector('.article-title');
       var title = titleEl ? titleEl.textContent.trim() : '';
       var metaEl = article.querySelector('.article-meta');
@@ -159,7 +154,6 @@
       Array.prototype.forEach.call(junk, function (n) {
         if (n.parentNode) n.parentNode.removeChild(n);
       });
-      var bodyHtml = clone.outerHTML;
 
       var holder = document.createElement('div');
       holder.setAttribute('aria-hidden', 'true');
@@ -173,12 +167,7 @@
         .replace(/\n{3,}/g, '\n\n')
         .trim();
 
-      return {
-        text: [title, metaLine, bodyText].filter(Boolean).join('\n\n'),
-        html: (title ? '<h1>' + escapeHtml(title) + '</h1>' : '')
-          + (metaLine ? '<p>' + escapeHtml(metaLine) + '</p>' : '')
-          + bodyHtml
-      };
+      return [title, metaLine, bodyText].filter(Boolean).join('\n\n');
     }
 
     function legacyCopy(text) {
@@ -214,27 +203,18 @@
     }
 
     copyBtn.addEventListener('click', function () {
-      var data = buildCopyData();
+      var text = buildCopyText();
       try {
-        if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
-          var item = new ClipboardItem({
-            'text/html': new Blob([data.html], { type: 'text/html' }),
-            'text/plain': new Blob([data.text], { type: 'text/plain' })
-          });
-          navigator.clipboard.write([item]).then(
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
             function () { finishCopy(true); },
-            function () { finishCopy(legacyCopy(data.text)); }
-          );
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(data.text).then(
-            function () { finishCopy(true); },
-            function () { finishCopy(legacyCopy(data.text)); }
+            function () { finishCopy(legacyCopy(text)); }
           );
         } else {
-          finishCopy(legacyCopy(data.text));
+          finishCopy(legacyCopy(text));
         }
       } catch (e) {
-        finishCopy(legacyCopy(data.text));
+        finishCopy(legacyCopy(text));
       }
     });
 

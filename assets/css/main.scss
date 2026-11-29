@@ -382,7 +382,7 @@ body:has(.mid-panel--tags) .tag-toolbar{display:none}
   margin:auto;padding:0;border:1px solid var(--line);border-radius:12px;
   background:var(--surface);color:var(--ink);
   box-shadow:0 18px 48px rgba(26,26,28,.14);
-  max-width:min(360px,calc(100vw - 32px));width:100%;
+  width:calc(100vw - 32px);max-width:360px;
 }
 .contact-dialog::backdrop{background:rgba(26,26,28,.28)}
 .contact-dialog-inner{padding:20px 22px 22px}
@@ -788,6 +788,21 @@ a.entry-title:visited:hover{color:#57445e}
 .article-desc{margin:0 0 20px;color:var(--ink-soft);font-size:16px;line-height:1.8}
 .article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:var(--faint);font-size:12.5px}
 .article-meta .dot{opacity:.5}
+
+/* post / note 文章大标题：首屏 h1 用纯文字，不加底色和边框。
+   work 详情页沿用上面的朴素标题，不受影响。 */
+.article:not(.work-detail) .article-title{
+  margin:0 0 14px;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--ink);
+  font-size:clamp(30px,4vw,42px);
+  line-height:1.3;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+.article:not(.work-detail) .article-meta{padding-left:0}
 .article-content{padding-top:0px}
 
 /* 文内第二广告位：post / note 标题与正文之间（work 不挂载）
@@ -871,6 +886,53 @@ body.has-image-lightbox .prose img{cursor:zoom-in}
 .prose table img{margin:4px auto}
 .prose th{background:var(--surface);font-weight:600;color:var(--ink)}
 
+/* post / note 正文标题：白底加粗黑字，不用边框或底色，
+   只靠字号与留白区分层级，保持与站点整体配色一致。 */
+.article:not(.work-detail) .prose{line-height:1.95}
+.article:not(.work-detail) .prose h2,
+.article:not(.work-detail) .prose h3,
+.article:not(.work-detail) .prose h4{
+  font-family:var(--font-sans);
+  font-weight:700;
+  color:#000;
+  background:none;
+  border:0;
+  padding-left:0;
+}
+.article:not(.work-detail) .prose h2{
+  margin:42px 0 16px;
+  font-size:23px;
+  line-height:1.45;
+}
+.article:not(.work-detail) .prose h3{
+  margin:30px 0 12px;
+  font-size:19px;
+  line-height:1.5;
+}
+.article:not(.work-detail) .prose h4{
+  margin:24px 0 10px;
+  font-size:16px;
+  line-height:1.5;
+}
+.article:not(.work-detail) .prose p{margin-bottom:22px}
+.article:not(.work-detail) .prose strong{font-weight:700}
+.article:not(.work-detail) .prose blockquote{
+  margin:26px 0;
+  padding:14px 20px;
+  border-left:4px solid #d9d9d9;
+  border-radius:0;
+  background:#f7f7f7;
+  color:#3f3f46;
+  font-size:15px;
+  line-height:1.85;
+}
+.article:not(.work-detail) .prose pre{
+  padding:18px 20px;
+  border-radius:10px;
+  font-size:13.5px;
+  line-height:1.7;
+}
+
 /* 正文图片点击放大：原始尺寸展示，超出视口时可滚动 */
 .image-lightbox{
   position:fixed;inset:0;
@@ -943,6 +1005,16 @@ body.has-image-lightbox .prose img{cursor:zoom-in}
   /* 中等屏隐藏浮层中栏 */
   .mid-panel{display:none}
   body:has(.mid-panel--tags) .tag-toolbar{display:block}
+}
+/* 1101–1500px：中栏目录浮层会盖住正文开头（note 页尤其明显），
+   文章页把主栏右移让开目录；宽度不足时自动收窄，不产生横向滚动。 */
+@media (min-width:1101px) and (max-width:1500px){
+  .main:has(.article){
+    width:auto;
+    max-width:var(--content-w);
+    margin-left:calc(var(--catalog-w) + 24px - 48px);
+    margin-right:24px;
+  }
 }
 
 @media (max-width:720px){
@@ -1037,7 +1109,7 @@ body.has-image-lightbox .prose img{cursor:zoom-in}
   }
 
   .article.is-mobile-preview{
-    width:390px;max-width:100%;height:min(760px,calc(100vh - 96px));
+    width:390px;max-width:100%;height:760px;max-height:calc(100vh - 96px);
     margin:0 auto 32px;padding:18px 16px 22px;
     overflow-y:auto;overscroll-behavior:contain;
     border:8px solid #232428;border-radius:30px;background:var(--surface);
@@ -1046,13 +1118,16 @@ body.has-image-lightbox .prose img{cursor:zoom-in}
   }
   .article.is-mobile-preview::-webkit-scrollbar{display:none;width:0;height:0}
   .article.is-mobile-preview .article-header{padding:6px 0 20px}
-  .article.is-mobile-preview .article-title{font-size:26px;line-height:1.35}
-  .article.is-mobile-preview .article-meta{font-size:12px;gap:4px}
+  .article.is-mobile-preview .article-title{
+    padding:0;border:0;background:none;
+    font-size:25px;line-height:1.35;
+  }
+  .article.is-mobile-preview .article-meta{font-size:12px;gap:4px;padding-left:0}
   .article.is-mobile-preview .article-toc{display:none!important}
   .article.is-mobile-preview .prose{font-size:15.5px;line-height:1.85}
   .article.is-mobile-preview .prose h2{font-size:21px;margin:34px 0 14px}
   .article.is-mobile-preview .prose h3{font-size:18px;margin:26px 0 10px}
-  .article.is-mobile-preview .prose h4{font-size:16px;margin:22px 0 8px}
+  .article.is-mobile-preview .prose h4{font-size:15px;margin:22px 0 8px}
   .article.is-mobile-preview .prose blockquote{margin:20px 0;padding:12px 14px;font-size:14px}
   .article.is-mobile-preview .prose pre{margin:20px -4px;padding:14px;font-size:12.5px;border-radius:7px}
   .article.is-mobile-preview .prose img{margin:18px auto}
