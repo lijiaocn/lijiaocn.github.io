@@ -700,13 +700,19 @@
     if (current) setActive(current.id);
   })();
 
-  // —— 正文图片：点击弹出大图（原生 dialog，Esc / 点击空白处关闭）——
+  // —— 正文图片：点击按原始尺寸弹出大图，可切换上一张/下一张 ——
   (function initImageLightbox() {
     if (typeof HTMLDialogElement !== 'function' ||
         typeof HTMLDialogElement.prototype.showModal !== 'function') return;
 
     var scopes = Array.prototype.slice.call(document.querySelectorAll('.prose'));
-    if (!scopes.some(function (scope) { return scope.querySelector('img'); })) return;
+    var images = [];
+    scopes.forEach(function (scope) {
+      Array.prototype.forEach.call(scope.querySelectorAll('img'), function (img) {
+        images.push(img);
+      });
+    });
+    if (!images.length) return;
 
     var dialog = document.createElement('dialog');
     dialog.className = 'image-lightbox';
@@ -721,6 +727,21 @@
     var caption = document.createElement('div');
     caption.className = 'image-lightbox-caption';
 
+    var prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'image-lightbox-nav image-lightbox-prev';
+    prev.setAttribute('aria-label', '上一张图片');
+    prev.textContent = '\u2039';
+
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'image-lightbox-nav image-lightbox-next';
+    next.setAttribute('aria-label', '下一张图片');
+    next.textContent = '\u203a';
+
+    var counter = document.createElement('div');
+    counter.className = 'image-lightbox-counter';
+
     var close = document.createElement('button');
     close.type = 'button';
     close.className = 'image-lightbox-close';
@@ -730,15 +751,38 @@
     inner.appendChild(img);
     inner.appendChild(caption);
     dialog.appendChild(inner);
+    dialog.appendChild(prev);
+    dialog.appendChild(next);
+    dialog.appendChild(counter);
     dialog.appendChild(close);
     document.body.appendChild(dialog);
     document.body.classList.add('has-image-lightbox');
 
-    function open(source, alt) {
-      img.src = source;
-      img.alt = alt || '';
-      caption.textContent = alt || '';
-      caption.hidden = !alt;
+    var index = 0;
+
+    function render() {
+      var current = images[index];
+      img.src = current.currentSrc || current.src;
+      img.alt = current.alt || '';
+      caption.textContent = current.alt || '';
+      caption.hidden = !current.alt;
+      counter.textContent = (index + 1) + ' / ' + images.length;
+      counter.hidden = images.length < 2;
+      prev.disabled = images.length < 2;
+      next.disabled = images.length < 2;
+      dialog.scrollTop = 0;
+      dialog.scrollLeft = 0;
+    }
+
+    function go(delta) {
+      if (images.length < 2) return;
+      index = (index + delta + images.length) % images.length;
+      render();
+    }
+
+    function open(i) {
+      index = i;
+      render();
       dialog.showModal();
       close.focus();
     }
@@ -747,12 +791,20 @@
       scope.addEventListener('click', function (e) {
         var target = e.target;
         if (!target || target.tagName !== 'IMG') return;
+        var i = images.indexOf(target);
+        if (i < 0) return;
         e.preventDefault();
         e.stopPropagation();
-        open(target.currentSrc || target.src, target.alt || '');
+        open(i);
       });
     });
 
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    dialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    });
     close.addEventListener('click', function () { dialog.close(); });
     dialog.addEventListener('click', function (e) {
       if (e.target === dialog || e.target === inner || e.target === caption) dialog.close();

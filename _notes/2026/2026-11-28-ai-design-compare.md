@@ -15,13 +15,18 @@ tags: [独立赚钱]
 | ![优化前]({{ site.img }}/ai-design-compare-test1-origin.png) | ![Gemini 4 Neon 优化结果]({{ site.img }}/ai-design-compare-test1-gemini-4-neon.png) |
 
 
+
 | 优化前 | Cluade Opus 5.5 |
 | --- | --- |
 | ![优化前]({{ site.img }}/ai-design-compare-test1-origin.png) | ![Claude Opus 5.5 优化结果]({{ site.img }}/ai-design-compare-test1-claude-opus-5.5.png) |
 
+
+
 | 优化前 | GPT 5.6 sol |
 | --- | --- |
 | ![优化前]({{ site.img }}/ai-design-compare-test1-origin.png) | ![GPT 5.6 Sol 优化结果]({{ site.img }}/ai-design-compare-test1-gpt-5.6-sol.png) |
+
+
 
 
 | 优化前 | GLM 5.3 |
@@ -29,9 +34,11 @@ tags: [独立赚钱]
 | ![优化前]({{ site.img }}/ai-design-compare-test1-origin.png) | ![GLM 5.3 优化结果]({{ site.img }}/ai-design-compare-test1-glm-5.3.png) |
 
 
+
 | 优化前 | Kimi K3 |
 | --- | --- |
 | ![优化前]({{ site.img }}/ai-design-compare-test1-origin.png) | ![Kimi K3 优化结果]({{ site.img }}/ai-design-compare-test1-kimi-k3.png) |
+
 
 
 | 优化前 | Grok 4.7 |
