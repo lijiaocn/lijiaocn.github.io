@@ -1,0 +1,219 @@
+/* ============================================================
+   New York Times theme
+   ------------------------------------------------------------
+   纽约时报风格主题层：仅覆盖颜色、字体、字重、分隔线与圆角，
+   不改动 main.css 中的任何布局尺寸（宽高、间距、位置）。
+
+   加载顺序：main.css -> nyt.css
+   关闭主题：把 _config.yml 中的 theme_css 留空即可回到原配色。
+   ============================================================ */
+
+:root{
+  /* NYT 基础色板 */
+  --nyt-ink:#121212;          /* 标题 / 正文主色 */
+  --nyt-body:#222222;         /* 正文 */
+  --nyt-muted:#666666;        /* 次要信息 */
+  --nyt-rule:#e0e0e0;         /* 细分隔线 */
+  --nyt-link:#326891;         /* 链接蓝 */
+  --nyt-link-hover:#1b4965;
+  --nyt-panel:#f7f7f7;        /* 浅灰底 */
+
+  /* 覆盖站点原有 token —— 布局相关变量一律不动 */
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --panel:var(--nyt-panel);
+  --doc-bg:#ffffff;
+  --ink:var(--nyt-ink);
+  --ink-soft:#333333;
+  --muted:var(--nyt-muted);
+  --faint:#8c8c8c;
+  --line:var(--nyt-rule);
+  --img-border:var(--nyt-rule);
+  --img-shadow:none;          /* 报纸风格：图片不加投影 */
+  --accent:var(--nyt-link);
+  --link-visited:#5b7488;
+
+  /* 衬线标题 / 衬线正文 / 无衬线元信息 */
+  --font-display:Georgia,"Times New Roman","Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --nyt-serif:Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;
+}
+
+/* 选中态 */
+::selection{background:#dce7f0;color:var(--nyt-ink)}
+
+/* ------------------------------------------------------------
+   报纸式标题区：顶部双线 + 衬线粗体
+   ------------------------------------------------------------ */
+.article-header,
+.page-hero,
+.block-head,
+.year-heading{border-top:3px double var(--nyt-ink)}
+
+.page-title,
+.article-title,
+.block-head h2,
+.catalog-head h2,
+.sidebar-tags-head h2,
+.work-tile-name,
+.work-hero-name,
+.home-stat-count,
+.year-number,
+.about-h2,
+.about-intro h2,
+.notfound h1,
+.notfound-num,
+.contact-dialog-head h3{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:-.01em;
+  color:var(--nyt-ink);
+}
+.article:not(.work-detail) .article-title{
+  font-family:var(--font-display);
+  color:var(--nyt-ink);
+}
+
+/* ------------------------------------------------------------
+   正文：衬线字体，行距略放宽
+   ------------------------------------------------------------ */
+.prose,
+.article:not(.work-detail) .prose,
+.article.is-mobile-preview .prose{
+  font-family:var(--nyt-serif);
+  color:var(--nyt-body);
+  line-height:1.9;
+}
+.home-self-eval-body,
+.page-lead,
+.article-desc,
+.sidebar-timeline-desc,
+.work-desc,
+.about-intro p,
+.timeline-content p{font-family:var(--nyt-serif)}
+
+/* 正文内标题：从黑体改回衬线，保留原有字号与留白 */
+.article:not(.work-detail) .prose h2,
+.article:not(.work-detail) .prose h3,
+.article:not(.work-detail) .prose h4{
+  font-family:var(--font-display);
+  font-weight:700;
+  color:var(--nyt-ink);
+}
+
+/* 元信息：小号无衬线，字距略拉开 */
+.article-meta,
+.entry-date,
+.work-meta,
+.home-feed-count,
+.catalog-tag-count,
+.sidebar-tag-count,
+.year-count,
+.sidebar-timeline-period,
+.home-stat-label,
+.block-head a,
+.home-feed-links a,
+.contact-dialog-row dt,
+.home-contact-row dt{
+  font-family:var(--font-sans);
+  letter-spacing:.02em;
+  color:var(--nyt-muted);
+}
+
+/* ------------------------------------------------------------
+   链接：列表标题近黑，正文链接报纸蓝
+   ------------------------------------------------------------ */
+.entry-title{color:var(--nyt-ink)}
+a.entry-title:visited{color:#4f4f4f}
+a.entry-title:hover,
+a.entry-title:visited:hover{
+  color:var(--nyt-link);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.prose a{color:var(--nyt-link);border-bottom-color:rgba(50,104,145,.35)}
+.prose a:hover{border-bottom-color:var(--nyt-link)}
+.note-back a,
+.contact-dialog-row a:not(.home-contact-mail){color:var(--nyt-link)}
+
+/* ------------------------------------------------------------
+   引用 / 代码：去掉圆角，收敛为黑白灰
+   ------------------------------------------------------------ */
+.prose blockquote,
+.article:not(.work-detail) .prose blockquote{
+  border-left:3px solid var(--nyt-ink);
+  background:#fafafa;
+  color:#333333;
+}
+.prose code{background:#f2f2f2;border:1px solid #e6e6e6;color:var(--nyt-ink)}
+.prose pre,
+.article:not(.work-detail) .prose pre{background:#121212;color:#f2f2f2}
+
+/* ------------------------------------------------------------
+   交互态：把原来的靛蓝 / 暖灰改成报纸灰与链接蓝
+   ------------------------------------------------------------ */
+.main-back:hover,
+.tag-chip:hover,
+.tag-expand:hover,
+.rail-link:hover,
+.sidebar-tag:hover,
+.block-head-more:hover,
+.home-feed .entry-dir-link:hover{background:rgba(18,18,18,.05)}
+
+.tag-chip.is-active,
+.rail-link.is-active,
+.sidebar-tag.is-active{background:rgba(50,104,145,.10)}
+
+.rail-link.is-active{color:var(--nyt-ink);font-weight:700}
+.rail-link.is-active::before,
+.catalog-item.is-current::before{background:var(--nyt-ink)}
+.article-toc-nav a.is-active{color:var(--nyt-ink);border-left-color:var(--nyt-ink)}
+.mobile-preview-toggle[aria-pressed="true"]{
+  color:var(--nyt-link);
+  border-color:rgba(50,104,145,.35);
+  background:rgba(50,104,145,.08);
+}
+.work-tile:hover{border-color:var(--nyt-ink);box-shadow:none}
+.home-stat:hover{border-color:var(--nyt-ink);background:var(--nyt-panel)}
+
+/* 报纸式直角：仅改外观，不改盒子尺寸 */
+.block-head--start,
+.home-feed-head,
+.home-stat,
+.work-tile,
+.contact-dialog,
+.home-contact-bar,
+.sidebar-tag,
+.rail-link,
+.tag-chip,
+.prose img,
+.prose code,
+.prose pre,
+.work-hero,
+.work-tile-type,
+.work-hero-type{border-radius:0}
+
+/* ------------------------------------------------------------
+   作品封面：换成克制的深灰 / 墨蓝 / 砖红双色调
+   ------------------------------------------------------------ */
+.work-tile-cover--mint,
+.work-hero--mint{
+  background:linear-gradient(135deg,#2c2c2c 0%,#3f4c52 55%,#5b6b70 100%);
+}
+.work-tile-cover--coral,
+.work-hero--coral{
+  background:linear-gradient(135deg,#2c2c2c 0%,#5d3730 55%,#8a4536 100%);
+}
+.work-tile-cover--sky,
+.work-hero--sky{
+  background:linear-gradient(135deg,#1e2a33 0%,#2f5673 55%,#4a7896 100%);
+}
+.work-tile-cover--sunset,
+.work-hero--sunset{
+  background:linear-gradient(135deg,#2b2b2b 0%,#4d3340 55%,#7a4148 100%);
+}
+.work-tile-cover::before,
+.work-tile-cover::after,
+.work-hero::before,
+.work-hero::after{border-color:rgba(255,255,255,.16)}
