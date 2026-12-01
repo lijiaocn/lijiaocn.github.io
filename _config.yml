@@ -7,9 +7,12 @@ author: "李佶澳"
 
 url: "https://www.lijiaocn.com"
 baseurl: ""
-asset_version: "20261130nyt"
+asset_version: "20261201themes"
 
-# 主题配色：指向独立主题 CSS；留空则沿用 main.css 中的原配色
+# 主题配色：main.css 只管布局，配色由独立主题文件提供
+#   /assets/css/nyt.css      纽约时报风格
+#   /assets/css/classic.css  原配色
+# 留空或删除该配置时默认使用 classic.css
 theme_css: /assets/css/nyt.css
 
 # collections（仅 Jekyll 原生字段；左栏见 _data/rail.yml）

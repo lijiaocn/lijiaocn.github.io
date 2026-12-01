@@ -1,0 +1,116 @@
+/* ============================================================
+   Classic theme —— 站点原配色
+   ------------------------------------------------------------
+   所有颜色 token 集中定义在这里；main.scss 只引用 var()，不含色值。
+   切换到原配色：_config.yml 中设置 theme_css: /assets/css/classic.css
+   ============================================================ */
+
+:root{
+  /* 基础色板 */
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --panel:#f6f4f0;
+  --doc-bg:#ffffff;
+  --ink:#1a1a1c;
+  --ink-soft:#3f3f46;
+  --muted:#78787f;
+  --faint:#a8a8ae;
+  --line:#e9e6e0;
+  --img-border:rgba(26,26,28,.16);
+  --img-shadow:0 2px 5px rgba(26,26,28,.05),0 12px 28px rgba(26,26,28,.07);
+  --accent:#4f46e5;
+  --link-visited:#6e5a78;
+  --selection-bg:#e8e6f8;
+  --inverse-ink:#ffffff;
+
+  /* 悬停 / 激活态 */
+  --hover-bg:rgba(26,26,28,.04);
+  --hover-bg-soft:rgba(26,26,28,.05);
+  --hover-bg-strong:rgba(26,26,28,.06);
+  --hover-bg-subtle:rgba(26,26,28,.03);
+  --hover-border:rgba(26,26,28,.22);
+  --hover-surface:#fafafa;
+  --accent-soft:rgba(79,70,229,.08);
+  --accent-faint:rgba(79,70,229,.06);
+  --accent-border:rgba(79,70,229,.3);
+  --accent-border-strong:rgba(79,70,229,.35);
+
+  /* 当前位置标记 / 列表标题 */
+  --marker:var(--accent);
+  --entry-link:var(--accent);
+  --entry-link-visited:var(--link-visited);
+  --entry-link-hover:#3730a3;
+  --entry-link-visited-hover:#57445e;
+
+  /* 浮层 */
+  --dialog-shadow:0 18px 48px rgba(26,26,28,.14);
+  --dialog-backdrop:rgba(26,26,28,.28);
+  --popover-shadow:0 12px 36px rgba(26,26,28,.16);
+
+  /* 作品卡片 */
+  --work-hover-border:rgba(14,165,233,.55);
+  --work-hover-shadow:0 0 0 1px rgba(14,165,233,.18);
+
+  /* 作品封面：mint / coral / sky / sunset */
+  --cover-ink-soft:rgba(255,255,255,.9);
+  --cover-ring:rgba(255,255,255,.28);
+  --cover-ring-soft:rgba(255,255,255,.2);
+  --cover-chip-bg:rgba(255,255,255,.28);
+  --cover-text-shadow:0 1px 2px rgba(15,23,42,.12);
+  --cover-title-shadow:0 1px 2px rgba(15,23,42,.12),0 10px 24px rgba(15,23,42,.1);
+  --cover-icon-shadow:0 1px 12px rgba(0,0,0,.12);
+  --cover-cta-bg:#ffffff;
+  --cover-cta-hover-bg:#f8fafc;
+  --cover-cta-ink:#0f172a;
+  --cover-cta-shadow:0 8px 20px rgba(15,23,42,.12);
+  --cover-cta-hover-shadow:0 10px 24px rgba(15,23,42,.16);
+  --cover-mint:
+    radial-gradient(ellipse 55% 70% at 100% 0%,rgba(255,255,255,.28),transparent 52%),
+    radial-gradient(ellipse 48% 58% at 0% 100%,rgba(253,224,71,.32),transparent 52%),
+    radial-gradient(ellipse 42% 50% at 78% 88%,rgba(251,113,133,.22),transparent 55%),
+    linear-gradient(135deg,#0ea5e9 0%,#14b8a6 48%,#22c55e 100%);
+  --cover-coral:
+    radial-gradient(ellipse 55% 70% at 100% 0%,rgba(255,255,255,.3),transparent 52%),
+    radial-gradient(ellipse 48% 58% at 0% 100%,rgba(253,224,71,.36),transparent 52%),
+    radial-gradient(ellipse 42% 50% at 78% 88%,rgba(251,146,60,.28),transparent 55%),
+    linear-gradient(135deg,#fb7185 0%,#fb923c 52%,#fbbf24 100%);
+  --cover-sky:
+    radial-gradient(ellipse 55% 70% at 100% 0%,rgba(255,255,255,.32),transparent 52%),
+    radial-gradient(ellipse 48% 58% at 0% 100%,rgba(125,211,252,.4),transparent 52%),
+    radial-gradient(ellipse 42% 50% at 78% 88%,rgba(34,211,238,.22),transparent 55%),
+    linear-gradient(135deg,#38bdf8 0%,#60a5fa 48%,#2dd4bf 100%);
+  --cover-sunset:
+    radial-gradient(ellipse 55% 70% at 100% 0%,rgba(255,255,255,.28),transparent 52%),
+    radial-gradient(ellipse 48% 58% at 0% 100%,rgba(253,186,116,.38),transparent 52%),
+    radial-gradient(ellipse 42% 50% at 78% 88%,rgba(244,114,182,.26),transparent 55%),
+    linear-gradient(135deg,#f472b6 0%,#fb7185 46%,#fb923c 100%);
+
+  /* 正文 */
+  --code-bg:#f0eeea;
+  --code-block-bg:#1d1d20;
+  --code-block-fg:#e4e4e7;
+  --headline-ink:#000000;
+  --quote-border:#d9d9d9;
+  --quote-bg:#f7f7f7;
+  --quote-ink:#3f3f46;
+
+  /* 图片灯箱 */
+  --lightbox-backdrop:rgba(18,18,22,.88);
+  --lightbox-shadow:0 20px 60px rgba(0,0,0,.5);
+  --lightbox-caption:rgba(255,255,255,.78);
+  --lightbox-btn-bg:rgba(255,255,255,.12);
+  --lightbox-btn-hover:rgba(255,255,255,.22);
+  --lightbox-meta:rgba(255,255,255,.7);
+
+  /* 桌面工具条 / 移动端预览 */
+  --tool-bg:rgba(255,255,255,.94);
+  --tool-hover-border:#d8d5cf;
+  --success:#15803d;
+  --success-border:rgba(21,128,61,.35);
+  --success-bg:rgba(21,128,61,.06);
+  --danger:#b91c1c;
+  --danger-border:rgba(185,28,28,.3);
+  --danger-bg:rgba(185,28,28,.05);
+  --device-frame:#232428;
+  --device-shadow:0 18px 46px rgba(24,24,30,.16),0 2px 8px rgba(24,24,30,.07);
+}

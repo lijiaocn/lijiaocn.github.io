@@ -21,9 +21,9 @@
 <link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/img/apple-touch-icon.png?v={{ site.asset_version }}">
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css?v={{ site.asset_version }}">
-{% if site.theme_css and site.theme_css != "" %}
-<link rel="stylesheet" href="{{ site.baseurl }}{{ site.theme_css }}?v={{ site.asset_version }}">
-{% endif %}
+{% assign theme_css = site.theme_css | default: "/assets/css/classic.css" %}
+{% if theme_css == "" %}{% assign theme_css = "/assets/css/classic.css" %}{% endif %}
+<link rel="stylesheet" href="{{ site.baseurl }}{{ theme_css }}?v={{ site.asset_version }}">
 
 <!-- Google ads -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8176866190626448" crossorigin="anonymous"></script>
