@@ -34,5 +34,20 @@
       </a>
       {% endunless %}
     {% endfor %}
+
+    <div class="theme-switcher" id="theme-switcher">
+      <button type="button" class="rail-theme" id="theme-switch" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="选择配色，当前阅读" title="当前：阅读（点击展开）">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5"/>
+          <path d="M12 3.5A8.5 8.5 0 0 1 12 20.5Z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="rail-theme-label">阅读</span>
+      </button>
+      <div class="theme-ring" id="theme-menu" role="menu" aria-label="选择风格" hidden>
+        <button type="button" class="theme-ring-item theme-ring-item--classic is-selected" role="menuitemradio" aria-checked="true" data-theme="classic" aria-label="切换到阅读风格" title="阅读风格">阅读</button>
+        <button type="button" class="theme-ring-item theme-ring-item--nyt" role="menuitemradio" aria-checked="false" data-theme="nyt" aria-label="切换到纯白风格" title="纯白风格">纯白</button>
+        <button type="button" class="theme-ring-item theme-ring-item--night" role="menuitemradio" aria-checked="false" data-theme="night" aria-label="切换到夜晚风格" title="夜晚风格">夜晚</button>
+      </div>
+    </div>
   </nav>
 </aside>

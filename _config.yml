@@ -7,13 +7,15 @@ author: "李佶澳"
 
 url: "https://www.lijiaocn.com"
 baseurl: ""
-asset_version: "20261201themes"
+asset_version: "20261202paperread"
 
-# 主题配色：main.css 只管布局，配色由独立主题文件提供
-#   /assets/css/nyt.css      纽约时报风格
-#   /assets/css/classic.css  原配色
-# 留空或删除该配置时默认使用 classic.css
-theme_css: /assets/css/nyt.css
+# 默认风格：main.css 只管布局，配色由独立主题文件提供
+#   /assets/css/classic.css  原配色（默认，阅读）
+#   /assets/css/nyt.css      纽约时报风格（纯白）
+#   /assets/css/night.css    夜晚深色配色
+# 访问者可通过左下角「风格」按钮即时切换，选择会记忆在本地。
+# 留空或删除该配置时同样使用 classic.css
+theme_css: /assets/css/classic.css
 
 # collections（仅 Jekyll 原生字段；左栏见 _data/rail.yml）
 collections:

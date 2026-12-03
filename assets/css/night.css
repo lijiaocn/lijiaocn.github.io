@@ -1,0 +1,112 @@
+/* ============================================================
+   Night theme —— 夜晚配色（深色背景 / 浅色文字）
+   ------------------------------------------------------------
+   本文件只定义颜色 token，不含任何选择器规则，因此不会改动
+   布局尺寸、间距、字号等属性。字体与行距统一由 main.scss 提供。
+
+   加载顺序：main.css -> 主题 css（classic.css / nyt.css / night.css）
+   ============================================================ */
+
+:root{
+  /* 基础色板：略提亮底色、压低纯白与正文亮度，减轻夜间刺眼感 */
+  --bg:#12151a;
+  --surface:#1a1e24;
+  --panel:#1c2026;
+  --doc-bg:#12151a;
+  --ink:#d8dbe1;
+  --ink-soft:#b6bbc4;
+  --muted:#9298a3;
+  --faint:#808693;
+  --line:#2f343d;
+  --img-border:rgba(216,219,225,.16);
+  --img-shadow:0 2px 6px rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.35);
+  --accent:#89a9ee;
+  --link-visited:#89a9ee;
+  --selection-bg:rgba(137,169,238,.28);
+  --inverse-ink:#12151a;
+
+  /* 风格切换选项底色：各自主题的 rail 背景，固定不随当前主题变化 */
+  --rail-bg-classic:#eee8dc;
+  --rail-bg-nyt:#f7f7f7;
+  --rail-bg-night:#1c2026;
+  /* 选项文字 / 边框色：浅底配深色，深底配浅色，固定不随当前主题变化 */
+  --menu-ink-classic:#2f2b26;
+  --menu-ink-nyt:#121212;
+  --menu-ink-night:#c9cdd5;
+
+  /* 悬停 / 激活态 */
+  --hover-bg:rgba(216,219,225,.06);
+  --hover-bg-soft:rgba(216,219,225,.07);
+  --hover-bg-strong:rgba(216,219,225,.09);
+  --hover-bg-subtle:rgba(216,219,225,.04);
+  --hover-border:rgba(216,219,225,.28);
+  --hover-surface:#1f242a;
+  --accent-soft:rgba(137,169,238,.14);
+  --accent-faint:rgba(137,169,238,.10);
+  --accent-border:rgba(137,169,238,.4);
+  --accent-border-strong:rgba(137,169,238,.45);
+
+  /* 当前位置标记 / 列表标题 */
+  --marker:var(--accent);
+  /* 链接不区分访问状态，一律强调蓝 */
+  --entry-link:var(--accent);
+  --entry-link-visited:var(--accent);
+  --entry-link-hover:var(--accent);
+  --entry-link-visited-hover:var(--accent);
+
+  /* 浮层 */
+  --dialog-shadow:0 18px 48px rgba(0,0,0,.55);
+  --dialog-backdrop:rgba(0,0,0,.65);
+  --popover-shadow:0 12px 36px rgba(0,0,0,.5);
+
+  /* 作品卡片 */
+  --work-hover-border:rgba(137,169,238,.6);
+  --work-hover-shadow:0 0 0 1px rgba(137,169,238,.2);
+
+  /* 作品封面：克制的墨灰 / 墨蓝 / 砖红双色调（深色版） */
+  --cover-ink-soft:rgba(255,255,255,.85);
+  --cover-ring:rgba(255,255,255,.18);
+  --cover-ring-soft:rgba(255,255,255,.12);
+  --cover-chip-bg:rgba(255,255,255,.16);
+  --cover-text-shadow:none;
+  --cover-title-shadow:none;
+  --cover-icon-shadow:none;
+  --cover-cta-bg:#d8dbe1;
+  --cover-cta-hover-bg:#e8e9ec;
+  --cover-cta-ink:#12151a;
+  --cover-cta-shadow:0 8px 20px rgba(0,0,0,.35);
+  --cover-cta-hover-shadow:0 10px 24px rgba(0,0,0,.45);
+  --cover-mint:linear-gradient(135deg,#1d2b2b 0%,#244b4a 55%,#2f6b63 100%);
+  --cover-coral:linear-gradient(135deg,#2b1f1f 0%,#5a3029 55%,#7d4234 100%);
+  --cover-sky:linear-gradient(135deg,#1a2330 0%,#2a4563 55%,#3a6a89 100%);
+  --cover-sunset:linear-gradient(135deg,#2a1e28 0%,#4a2b3d 55%,#6f3b50 100%);
+
+  /* 正文 */
+  --code-bg:#1f242a;
+  --code-block-bg:#0b0d11;
+  --code-block-fg:#cbd0d8;
+  --headline-ink:#e4e6ea;
+  --quote-border:#3d434d;
+  --quote-bg:#191d23;
+  --quote-ink:#b6bbc4;
+
+  /* 图片灯箱 */
+  --lightbox-backdrop:rgba(5,6,8,.94);
+  --lightbox-shadow:0 20px 60px rgba(0,0,0,.7);
+  --lightbox-caption:rgba(255,255,255,.8);
+  --lightbox-btn-bg:rgba(255,255,255,.12);
+  --lightbox-btn-hover:rgba(255,255,255,.22);
+  --lightbox-meta:rgba(255,255,255,.72);
+
+  /* 桌面工具条 / 移动端预览 */
+  --tool-bg:rgba(18,21,26,.94);
+  --tool-hover-border:#3d434d;
+  --success:#4ade80;
+  --success-border:rgba(74,222,128,.35);
+  --success-bg:rgba(74,222,128,.08);
+  --danger:#f87171;
+  --danger-border:rgba(248,113,113,.35);
+  --danger-bg:rgba(248,113,113,.08);
+  --device-frame:#3d434d;
+  --device-shadow:0 18px 46px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3);
+}

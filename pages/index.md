@@ -41,16 +41,6 @@ permalink: /
   </aside>
 
   <div class="home-split-right">
-    {% if site.data.experience.self_evaluation %}
-    <section class="block block--nested home-self-eval">
-      <div class="home-self-eval-body">
-        {% for para in site.data.experience.self_evaluation %}
-        <p>{{ para }}</p>
-        {% endfor %}
-      </div>
-    </section>
-    {% endif %}
-
     <div class="home-feed">
       <div class="block-head home-feed-head">
         <h2>最新动态</h2>
@@ -110,6 +100,19 @@ permalink: /
         </ul>
       </section>
     </div>
+
+    {% if site.data.experience.self_evaluation %}
+    <div class="block block--nested home-self-eval">
+      <div class="block-head home-self-eval-head">
+        <h2>自我评价</h2>
+      </div>
+      <div class="home-self-eval-body">
+        {% for para in site.data.experience.self_evaluation %}
+        <p>{{ para }}</p>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
   </div>
 </section>
 

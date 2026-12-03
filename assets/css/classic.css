@@ -1,116 +1,109 @@
 /* ============================================================
-   Classic theme —— 站点原配色
+   Classic theme —— 阅读模式（暖纸色护眼配色）
    ------------------------------------------------------------
    所有颜色 token 集中定义在这里；main.scss 只引用 var()，不含色值。
-   切换到原配色：_config.yml 中设置 theme_css: /assets/css/classic.css
+   本文件只有颜色 token，不含任何选择器规则，切换主题时布局不变。
    ============================================================ */
 
 :root{
-  /* 基础色板 */
-  --bg:#ffffff;
-  --surface:#ffffff;
-  --panel:#f6f4f0;
-  --doc-bg:#ffffff;
-  --ink:#1a1a1c;
-  --ink-soft:#3f3f46;
-  --muted:#78787f;
-  --faint:#a8a8ae;
-  --line:#e9e6e0;
-  --img-border:rgba(26,26,28,.16);
-  --img-shadow:0 2px 5px rgba(26,26,28,.05),0 12px 28px rgba(26,26,28,.07);
-  --accent:#4f46e5;
-  --link-visited:#6e5a78;
-  --selection-bg:#e8e6f8;
-  --inverse-ink:#ffffff;
+  /* 基础色板：暖纸色背景 + 深棕墨色文字，减少纯白反光 */
+  --bg:#f5f1e8;
+  --surface:#f9f6ef;
+  --panel:#eee8dc;
+  --doc-bg:#f5f1e8;
+  --ink:#2f2b26;
+  --ink-soft:#4a443c;
+  --muted:#6f685e;
+  --faint:#787166;
+  --line:#ddd5c7;
+  --img-border:rgba(47,43,38,.16);
+  --img-shadow:0 2px 5px rgba(58,45,30,.06),0 12px 28px rgba(58,45,30,.08);
+  --accent:#9a542c;
+  --link-visited:#75513a;
+  --selection-bg:rgba(154,84,44,.18);
+  --inverse-ink:#fdfbf6;
+
+  /* 风格切换选项底色 / 文字色：各自主题固定，不随当前主题变化 */
+  --rail-bg-classic:#eee8dc;
+  --rail-bg-nyt:#f7f7f7;
+  --rail-bg-night:#1c2026;
+  --menu-ink-classic:#2f2b26;
+  --menu-ink-nyt:#121212;
+  --menu-ink-night:#c9cdd5;
 
   /* 悬停 / 激活态 */
-  --hover-bg:rgba(26,26,28,.04);
-  --hover-bg-soft:rgba(26,26,28,.05);
-  --hover-bg-strong:rgba(26,26,28,.06);
-  --hover-bg-subtle:rgba(26,26,28,.03);
-  --hover-border:rgba(26,26,28,.22);
-  --hover-surface:#fafafa;
-  --accent-soft:rgba(79,70,229,.08);
-  --accent-faint:rgba(79,70,229,.06);
-  --accent-border:rgba(79,70,229,.3);
-  --accent-border-strong:rgba(79,70,229,.35);
+  --hover-bg:rgba(47,43,38,.05);
+  --hover-bg-soft:rgba(47,43,38,.06);
+  --hover-bg-strong:rgba(47,43,38,.08);
+  --hover-bg-subtle:rgba(47,43,38,.03);
+  --hover-border:rgba(47,43,38,.26);
+  --hover-surface:#f2ece1;
+  --accent-soft:rgba(154,84,44,.12);
+  --accent-faint:rgba(154,84,44,.08);
+  --accent-border:rgba(154,84,44,.4);
+  --accent-border-strong:rgba(154,84,44,.45);
 
   /* 当前位置标记 / 列表标题 */
   --marker:var(--accent);
+  /* 链接不区分访问状态，一律陶土棕 */
   --entry-link:var(--accent);
-  --entry-link-visited:var(--link-visited);
-  --entry-link-hover:#3730a3;
-  --entry-link-visited-hover:#57445e;
+  --entry-link-visited:var(--accent);
+  --entry-link-hover:var(--accent);
+  --entry-link-visited-hover:var(--accent);
 
   /* 浮层 */
-  --dialog-shadow:0 18px 48px rgba(26,26,28,.14);
-  --dialog-backdrop:rgba(26,26,28,.28);
-  --popover-shadow:0 12px 36px rgba(26,26,28,.16);
+  --dialog-shadow:0 18px 48px rgba(58,45,30,.18);
+  --dialog-backdrop:rgba(43,34,25,.38);
+  --popover-shadow:0 12px 36px rgba(58,45,30,.2);
 
   /* 作品卡片 */
-  --work-hover-border:rgba(14,165,233,.55);
-  --work-hover-shadow:0 0 0 1px rgba(14,165,233,.18);
+  --work-hover-border:rgba(154,84,44,.6);
+  --work-hover-shadow:0 0 0 1px rgba(154,84,44,.2);
 
-  /* 作品封面：mint / coral / sky / sunset */
-  --cover-ink-soft:rgba(255,255,255,.9);
-  --cover-ring:rgba(255,255,255,.28);
-  --cover-ring-soft:rgba(255,255,255,.2);
-  --cover-chip-bg:rgba(255,255,255,.28);
-  --cover-text-shadow:0 1px 2px rgba(15,23,42,.12);
-  --cover-title-shadow:0 1px 2px rgba(15,23,42,.12),0 10px 24px rgba(15,23,42,.1);
-  --cover-icon-shadow:0 1px 12px rgba(0,0,0,.12);
-  --cover-cta-bg:#ffffff;
-  --cover-cta-hover-bg:#f8fafc;
-  --cover-cta-ink:#0f172a;
-  --cover-cta-shadow:0 8px 20px rgba(15,23,42,.12);
-  --cover-cta-hover-shadow:0 10px 24px rgba(15,23,42,.16);
-  --cover-mint:
-    radial-gradient(ellipse 55% 70% at 100% 0%,rgba(255,255,255,.28),transparent 52%),
-    radial-gradient(ellipse 48% 58% at 0% 100%,rgba(253,224,71,.32),transparent 52%),
-    radial-gradient(ellipse 42% 50% at 78% 88%,rgba(251,113,133,.22),transparent 55%),
-    linear-gradient(135deg,#0ea5e9 0%,#14b8a6 48%,#22c55e 100%);
-  --cover-coral:
-    radial-gradient(ellipse 55% 70% at 100% 0%,rgba(255,255,255,.3),transparent 52%),
-    radial-gradient(ellipse 48% 58% at 0% 100%,rgba(253,224,71,.36),transparent 52%),
-    radial-gradient(ellipse 42% 50% at 78% 88%,rgba(251,146,60,.28),transparent 55%),
-    linear-gradient(135deg,#fb7185 0%,#fb923c 52%,#fbbf24 100%);
-  --cover-sky:
-    radial-gradient(ellipse 55% 70% at 100% 0%,rgba(255,255,255,.32),transparent 52%),
-    radial-gradient(ellipse 48% 58% at 0% 100%,rgba(125,211,252,.4),transparent 52%),
-    radial-gradient(ellipse 42% 50% at 78% 88%,rgba(34,211,238,.22),transparent 55%),
-    linear-gradient(135deg,#38bdf8 0%,#60a5fa 48%,#2dd4bf 100%);
-  --cover-sunset:
-    radial-gradient(ellipse 55% 70% at 100% 0%,rgba(255,255,255,.28),transparent 52%),
-    radial-gradient(ellipse 48% 58% at 0% 100%,rgba(253,186,116,.38),transparent 52%),
-    radial-gradient(ellipse 42% 50% at 78% 88%,rgba(244,114,182,.26),transparent 55%),
-    linear-gradient(135deg,#f472b6 0%,#fb7185 46%,#fb923c 100%);
+  /* 作品封面：暖调大地色 */
+  --cover-ink-soft:rgba(255,255,255,.92);
+  --cover-ring:rgba(255,255,255,.26);
+  --cover-ring-soft:rgba(255,255,255,.18);
+  --cover-chip-bg:rgba(255,255,255,.24);
+  --cover-text-shadow:0 1px 2px rgba(43,34,25,.18);
+  --cover-title-shadow:0 1px 2px rgba(43,34,25,.18),0 10px 24px rgba(43,34,25,.12);
+  --cover-icon-shadow:0 1px 12px rgba(43,34,25,.18);
+  --cover-cta-bg:#f9f6ef;
+  --cover-cta-hover-bg:#fffdf8;
+  --cover-cta-ink:#2f2b26;
+  --cover-cta-shadow:0 8px 20px rgba(43,34,25,.14);
+  --cover-cta-hover-shadow:0 10px 24px rgba(43,34,25,.2);
+  --cover-mint:linear-gradient(135deg,#334038 0%,#4f6655 55%,#5d7863 100%);
+  --cover-coral:linear-gradient(135deg,#4a3229 0%,#8a5136 55%,#9d6242 100%);
+  --cover-sky:linear-gradient(135deg,#2f3b45 0%,#526a78 55%,#5b7782 100%);
+  --cover-sunset:linear-gradient(135deg,#402e38 0%,#6d4857 55%,#8f5f65 100%);
 
   /* 正文 */
-  --code-bg:#f0eeea;
-  --code-block-bg:#1d1d20;
-  --code-block-fg:#e4e4e7;
-  --headline-ink:#000000;
-  --quote-border:#d9d9d9;
-  --quote-bg:#f7f7f7;
-  --quote-ink:#3f3f46;
+  --code-bg:#ebe4d7;
+  --code-block-bg:#2b2723;
+  --code-block-fg:#f0e9dc;
+  --headline-ink:#211e1a;
+  --quote-border:#c9bda9;
+  --quote-bg:#efe9dd;
+  --quote-ink:#4a443c;
 
   /* 图片灯箱 */
-  --lightbox-backdrop:rgba(18,18,22,.88);
+  --lightbox-backdrop:rgba(35,30,24,.92);
   --lightbox-shadow:0 20px 60px rgba(0,0,0,.5);
-  --lightbox-caption:rgba(255,255,255,.78);
-  --lightbox-btn-bg:rgba(255,255,255,.12);
-  --lightbox-btn-hover:rgba(255,255,255,.22);
-  --lightbox-meta:rgba(255,255,255,.7);
+  --lightbox-caption:rgba(255,255,255,.82);
+  --lightbox-btn-bg:rgba(255,255,255,.14);
+  --lightbox-btn-hover:rgba(255,255,255,.24);
+  --lightbox-meta:rgba(255,255,255,.74);
 
   /* 桌面工具条 / 移动端预览 */
-  --tool-bg:rgba(255,255,255,.94);
-  --tool-hover-border:#d8d5cf;
-  --success:#15803d;
-  --success-border:rgba(21,128,61,.35);
-  --success-bg:rgba(21,128,61,.06);
-  --danger:#b91c1c;
-  --danger-border:rgba(185,28,28,.3);
-  --danger-bg:rgba(185,28,28,.05);
-  --device-frame:#232428;
-  --device-shadow:0 18px 46px rgba(24,24,30,.16),0 2px 8px rgba(24,24,30,.07);
+  --tool-bg:rgba(245,241,232,.94);
+  --tool-hover-border:#ddd5c7;
+  --success:#2f7d4f;
+  --success-border:rgba(47,125,79,.35);
+  --success-bg:rgba(47,125,79,.08);
+  --danger:#b13b3b;
+  --danger-border:rgba(177,59,59,.32);
+  --danger-bg:rgba(177,59,59,.06);
+  --device-frame:#4a443c;
+  --device-shadow:0 18px 46px rgba(58,45,30,.2),0 2px 8px rgba(58,45,30,.1);
 }

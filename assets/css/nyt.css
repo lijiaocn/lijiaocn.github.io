@@ -2,10 +2,10 @@
    New York Times theme —— 纽约时报主题
    ------------------------------------------------------------
    颜色全部通过 token 定义，main.scss 只引用 var()，不含色值。
-   本文件只保留 NYT 与站点原版在「非配色」上的差异：衬线字体、
-   直角、报头双线；布局尺寸（宽高、间距、位置）一律不动。
+   字体、行距、圆角等布局属性统一在 main.scss 中定义（全站采用 NYT 字体栈），
+   本文件只定义颜色 token，不含任何选择器规则：主题之间只允许配色不同。
 
-   加载顺序：main.css -> 主题 css（classic.css 或 nyt.css）
+   加载顺序：main.css -> 主题 css（classic.css / nyt.css / night.css）
    ============================================================ */
 
 :root{
@@ -17,7 +17,7 @@
   --ink:#121212;
   --ink-soft:#333333;
   --muted:#666666;
-  --faint:#8c8c8c;
+  --faint:#767676;
   --line:#e0e0e0;
   --img-border:#e0e0e0;
   --img-shadow:none;
@@ -25,6 +25,14 @@
   --link-visited:#5b7488;
   --selection-bg:#dce7f0;
   --inverse-ink:#ffffff;
+
+  /* 风格切换选项底色 / 文字色：各自主题固定，不随当前主题变化 */
+  --rail-bg-classic:#eee8dc;
+  --rail-bg-nyt:#f7f7f7;
+  --rail-bg-night:#1c2026;
+  --menu-ink-classic:#2f2b26;
+  --menu-ink-nyt:#121212;
+  --menu-ink-night:#c9cdd5;
 
   /* 悬停 / 激活态 */
   --hover-bg:rgba(18,18,18,.05);
@@ -40,10 +48,11 @@
 
   /* 当前位置标记 / 列表标题 */
   --marker:#121212;
-  --entry-link:#121212;
-  --entry-link-visited:#4f4f4f;
-  --entry-link-hover:#326891;
-  --entry-link-visited-hover:#326891;
+  /* 链接不区分访问状态，一律报纸蓝 */
+  --entry-link:var(--accent);
+  --entry-link-visited:var(--accent);
+  --entry-link-hover:var(--accent);
+  --entry-link-visited-hover:var(--accent);
 
   /* 浮层 */
   --dialog-shadow:0 18px 48px rgba(0,0,0,.14);
@@ -100,56 +109,6 @@
   --danger-bg:rgba(185,28,28,.05);
   --device-frame:#232428;
   --device-shadow:0 18px 46px rgba(24,24,30,.16),0 2px 8px rgba(24,24,30,.07);
-
-  /* 字体栈：报纸式衬线标题 / 衬线正文 / 无衬线元信息 */
-  --font-display:Georgia,"Times New Roman","Noto Serif SC","Songti SC","Source Han Serif SC",serif;
-  --font-sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --font-mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
-  --nyt-serif:Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;
 }
 
-/* 报头式分隔线 */
-.article-header,
-.page-hero,
-.block-head,
-.year-heading{border-top:3px double var(--ink)}
-
-/* 正文与摘要改用衬线，行距略放宽 */
-.prose,
-.article:not(.work-detail) .prose,
-.article.is-mobile-preview .prose,
-.home-self-eval-body,
-.page-lead,
-.article-desc,
-.sidebar-timeline-desc,
-.work-desc{
-  font-family:var(--nyt-serif);
-  line-height:1.9;
-}
-.article:not(.work-detail) .prose h2,
-.article:not(.work-detail) .prose h3,
-.article:not(.work-detail) .prose h4{font-family:var(--font-display)}
-
-/* 列表标题悬停：报纸式下划线 */
-a.entry-title:hover,
-a.entry-title:visited:hover{text-decoration:underline;text-underline-offset:3px}
-
-/* 引用左侧竖线略细 */
-.article:not(.work-detail) .prose blockquote{border-left-width:3px}
-
-/* 直角：仅改外观，不改盒子尺寸 */
-.block-head--start,
-.home-feed-head,
-.home-stat,
-.work-tile,
-.contact-dialog,
-.home-contact-bar,
-.sidebar-tag,
-.rail-link,
-.tag-chip,
-.prose img,
-.prose code,
-.prose pre,
-.work-hero,
-.work-tile-type,
-.work-hero-type{border-radius:0}
+/* 字体、行距、圆角等形状与布局均由 main.scss 统一定义，切换主题时不变 */

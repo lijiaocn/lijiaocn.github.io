@@ -72,6 +72,86 @@
     });
   })();
 
+  // —— rail 底部：风格切换（点击展开文字选项后再选择）——
+  (function initThemeSwitch() {
+    var wrap = document.getElementById('theme-switcher');
+    if (!wrap) return;
+    var btn = document.getElementById('theme-switch');
+    var menu = document.getElementById('theme-menu');
+    var labelEl = btn.querySelector('.rail-theme-label');
+    var items = wrap.querySelectorAll('.theme-ring-item');
+    var links = document.querySelectorAll('link[data-theme-css]');
+    if (!btn || !menu || !items.length || !links.length) return;
+    var labels = { classic: '阅读', nyt: '纯白', night: '夜晚' };
+    var closeTimer = null;
+
+    function current() {
+      var key = document.documentElement.getAttribute('data-theme');
+      return key === 'nyt' || key === 'night' ? key : 'classic';
+    }
+
+    function apply(theme, save) {
+      Array.prototype.forEach.call(links, function (link) {
+        link.disabled = link.getAttribute('data-theme-css') !== theme;
+      });
+      document.documentElement.setAttribute('data-theme', theme);
+      var label = labels[theme];
+      if (labelEl) labelEl.textContent = label;
+      btn.setAttribute('aria-label', '选择配色，当前' + label);
+      btn.title = '当前：' + label + '（点击展开）';
+      Array.prototype.forEach.call(items, function (item) {
+        var selected = item.getAttribute('data-theme') === theme;
+        item.classList.toggle('is-selected', selected);
+        item.setAttribute('aria-checked', selected ? 'true' : 'false');
+        item.hidden = selected;
+      });
+      if (save) {
+        try { localStorage.setItem('site-theme', theme); } catch (e) {}
+      }
+    }
+
+    function open(on) {
+      clearTimeout(closeTimer);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) {
+        menu.hidden = false;
+        void menu.offsetWidth;
+        wrap.classList.add('is-open');
+      } else {
+        wrap.classList.remove('is-open');
+        closeTimer = window.setTimeout(function () {
+          if (!wrap.classList.contains('is-open')) menu.hidden = true;
+        }, 240);
+      }
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      open(!wrap.classList.contains('is-open'));
+    });
+
+    Array.prototype.forEach.call(items, function (item) {
+      item.addEventListener('click', function (e) {
+        e.stopPropagation();
+        apply(item.getAttribute('data-theme'), true);
+        open(false);
+        btn.focus();
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) open(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) {
+        open(false);
+        btn.focus();
+      }
+    });
+
+    apply(current(), false);
+  })();
+
   // —— main 左上角：返回上一页（首页 / 无可返回站内地址时不显示）——
   (function initMainBack() {
     var btn = document.getElementById('main-back');

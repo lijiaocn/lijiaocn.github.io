@@ -21,9 +21,31 @@
 <link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/img/apple-touch-icon.png?v={{ site.asset_version }}">
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css?v={{ site.asset_version }}">
-{% assign theme_css = site.theme_css | default: "/assets/css/classic.css" %}
-{% if theme_css == "" %}{% assign theme_css = "/assets/css/classic.css" %}{% endif %}
-<link rel="stylesheet" href="{{ site.baseurl }}{{ theme_css }}?v={{ site.asset_version }}">
+{% assign default_theme = site.theme_css | default: "/assets/css/classic.css" %}
+{% if default_theme == "" %}{% assign default_theme = "/assets/css/classic.css" %}{% endif %}
+{% if default_theme contains "night" %}
+  {% assign default_theme_key = "night" %}
+{% elsif default_theme contains "nyt" %}
+  {% assign default_theme_key = "nyt" %}
+{% else %}
+  {% assign default_theme_key = "classic" %}
+{% endif %}
+<link rel="stylesheet" data-theme-css="classic" href="{{ site.baseurl }}/assets/css/classic.css?v={{ site.asset_version }}"{% if default_theme_key != 'classic' %} disabled{% endif %}>
+<link rel="stylesheet" data-theme-css="nyt" href="{{ site.baseurl }}/assets/css/nyt.css?v={{ site.asset_version }}"{% if default_theme_key != 'nyt' %} disabled{% endif %}>
+<link rel="stylesheet" data-theme-css="night" href="{{ site.baseurl }}/assets/css/night.css?v={{ site.asset_version }}"{% if default_theme_key != 'night' %} disabled{% endif %}>
+<script>
+  /* 渲染前恢复上次选择的风格，避免闪烁 */
+  (function () {
+    var key;
+    document.documentElement.setAttribute('data-theme', '{{ default_theme_key }}');
+    try { key = localStorage.getItem('site-theme'); } catch (e) { return; }
+    if (key !== 'classic' && key !== 'nyt' && key !== 'night') return;
+    Array.prototype.forEach.call(document.querySelectorAll('link[data-theme-css]'), function (link) {
+      link.disabled = link.getAttribute('data-theme-css') !== key;
+    });
+    document.documentElement.setAttribute('data-theme', key);
+  })();
+</script>
 
 <!-- Google ads -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8176866190626448" crossorigin="anonymous"></script>
